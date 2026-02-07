@@ -1,0 +1,211 @@
+<div
+  class="bg-white rounded-[28px] shadow-2xl w-[500px] max-w-[95vw] overflow-hidden border border-slate-100 animate-in fade-in zoom-in duration-300"
+>
+  <div
+    class="px-8 py-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/50"
+  >
+    <div>
+      <h2 class="text-xl font-black text-slate-800 tracking-tight">
+        {{ data.id ? "Editar Póliza" : "Nueva Póliza" }}
+      </h2>
+      <p
+        class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1"
+      >
+        {{
+          data.id ? "Edición de registro" : "Completa los datos del documento"
+        }}
+      </p>
+    </div>
+    <button
+      (click)="cerrar()"
+      class="p-2 hover:bg-red-50 hover:text-red-500 rounded-full transition-all text-slate-300"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="p-8 space-y-6">
+    <div class="group">
+      <label
+        class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+      >
+        Número de Documento
+      </label>
+      <input
+        [(ngModel)]="data.numeroDocumento"
+        class="w-full px-5 py-3.5 bg-slate-50 border-2 border-transparent rounded-2xl text-sm font-bold text-slate-700 focus:bg-white focus:border-blue-500/20 focus:ring-4 focus:ring-blue-500/5 transition-all outline-none"
+        type="text"
+      />
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Empresa
+        </label>
+        <input
+          [(ngModel)]="data.empresaPaga"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="text"
+        />
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          N° Operación
+        </label>
+        <input
+          [(ngModel)]="data.numeroOperacion"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="number"
+        />
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Cuota
+        </label>
+        <input
+          [(ngModel)]="data.cuota"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="text"
+        />
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Medio
+        </label>
+        <input
+          [(ngModel)]="data.medio"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="text"
+        />
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Banco
+        </label>
+
+        <select
+          [(ngModel)]="data.banco"
+          [compareWith]="compareBanco"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+        >
+          <option [ngValue]="null" disabled>Selecciona un banco</option>
+
+          @for (b of bancos(); track b.id) {
+            <option [ngValue]="b">{{ b.nombre }}</option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Importe
+        </label>
+        <input
+          [(ngModel)]="data.importe"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="number"
+        />
+      </div>
+
+      @if (data.moneda === "DOLARES" && data.id) {
+        <div>
+          <label
+            class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+          >
+            Equiv. Soles
+          </label>
+          <input
+            [(ngModel)]="data.equivalenteSoles"
+            class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+            type="number"
+          />
+        </div>
+      }
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Moneda
+        </label>
+        <input
+          [(ngModel)]="data.moneda"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="text"
+        />
+      </div>
+
+      <div>
+        <label
+          class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+        >
+          Fecha
+        </label>
+        <input
+          [(ngModel)]="data.fecha"
+          class="w-full px-5 py-3.5 bg-slate-50 border-none rounded-2xl text-sm font-bold text-slate-700 outline-none"
+          type="date"
+        />
+      </div>
+    </div>
+
+    <div class="group">
+      <label
+        class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1"
+      >
+        Referencia
+      </label>
+      <input
+        [(ngModel)]="data.referencia"
+        class="w-full px-5 py-3.5 bg-slate-50 border-2 border-transparent rounded-2xl text-sm font-bold text-slate-700 focus:bg-white focus:border-blue-500/20 focus:ring-4 focus:ring-blue-500/5 transition-all outline-none"
+        type="text"
+      />
+    </div>
+  </div>
+
+  <div
+    class="px-8 py-6 bg-slate-50 border-t border-slate-100 flex justify-end gap-3"
+  >
+    <button
+      (click)="cerrar()"
+      class="px-6 py-3 text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors"
+    >
+      Cancelar
+    </button>
+    <button
+      (click)="guardar()"
+      class="px-10 py-3 bg-slate-900 text-white rounded-2xl text-sm font-bold hover:bg-blue-600 shadow-lg shadow-slate-200 active:scale-95 transition-all cursor-pointer"
+    >
+      {{ data.id ? "Actualizar" : "Guardar" }}
+    </button>
+  </div>
+</div>

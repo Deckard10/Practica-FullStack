@@ -1,0 +1,13 @@
+<div class="mb-8">
+  <div class="flex items-center gap-3 ml-4 mt-4">
+    <div>
+      <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">
+        Control de póliza
+      </h2>
+      <p class="text-sm text-slate-500">Gestionar el control de pólizas</p>
+    </div>
+  </div>
+  <poliza-filter [poliza]="polizaService.polizasList()"/>
+
+  <poliza-list [poliza]="polizaService.polizasList()"/>
+</div>
