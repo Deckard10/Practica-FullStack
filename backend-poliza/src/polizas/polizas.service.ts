@@ -66,7 +66,7 @@ export class PolizasService {
       query.andWhere('poliza.fecha <= :fechaFin', { fechaFin });
     }
 
-    // Ordenar por fecha descendente (lo más reciente primero)
+    // Ordenar por fecha descendente
     // query.orderBy('poliza.fecha', 'DESC');
     query.orderBy('poliza.id', 'ASC');
 
@@ -98,14 +98,13 @@ export class PolizasService {
     return await this.polizaRepository.remove(poliza);
   }
 
-  // Lógica de IMPORTACIÓN
+
   async importarExcel(file: Express.Multer.File): Promise<Poliza[]> {
-    // 1️⃣ Leer el archivo Excel
+
     const workbook = XLSX.read(file.buffer, { type: 'buffer' });
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const data: any[][] = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-    // 2️⃣ Filtrar filas válidas (omitimos encabezados)
     const filas = data.slice(3).filter(row => row[1] && String(row[1]).trim() !== '');
 
     if (filas.length === 0) {
@@ -114,7 +113,7 @@ export class PolizasService {
 
     const polizasParaGuardar: DeepPartial<Poliza>[] = [];
 
-    // 3️⃣ Procesar cada fila
+
     for (const row of filas) {
       const rawBanco = row[6];
       let bancoEntidad: Banco | null = null;
@@ -130,7 +129,6 @@ export class PolizasService {
     }
   }
 
-      // Crear objeto Poliza
       const nuevaPoliza: DeepPartial<Poliza> = {
         numeroDocumento: String(row[1]),
         cuota:  String(row[2]),
@@ -153,19 +151,17 @@ export class PolizasService {
   }
 
   private parseFecha(value: any): Date {
-    // Si es el número serial de Excel (ej: 45468)
+
     if (typeof value === 'number') {
       return new Date((value - 25569) * 86400 * 1000);
     }
 
-    // Si ya es un objeto Date
     if (value instanceof Date && !isNaN(value.getTime())) {
       return value;
     }
 
-    // Si es un string o cualquier otra cosa, intentar convertir
     const parsed = new Date(value);
-    return !isNaN(parsed.getTime()) ? parsed : new Date(); // Si falla, devuelve fecha actual
+    return !isNaN(parsed.getTime()) ? parsed : new Date(); 
   }
 
 }
