@@ -12,7 +12,7 @@ export class PolizaFilter {
   poliza = input.required<Poliza[]>();
 
 
-  private polizaService = inject(PolizaService);
+   polizaService = inject(PolizaService);
 
   bancos = this.polizaService.bancos;
   empresaSeleccionada = signal<string | null>(null);
@@ -71,7 +71,8 @@ export class PolizaFilter {
         next: (res) => {
           console.log('Archivo importado correctamente', res);
           // Opcional: recargar la lista después de importar
-          this.polizaService.loadPolizas({});
+          this.polizaService.loadPolizas({}, true);
+          this.polizaService.loadBancos();
         },
         error: (err) => {
           console.error('Error al importar Excel', err);
